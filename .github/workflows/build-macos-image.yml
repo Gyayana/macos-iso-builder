@@ -37,7 +37,7 @@ jobs:
   build-macos-image:
     if: ${{ inputs.macos_version != '' && inputs.image_format != '' }}
     runs-on: macos-26
-    timeout-minutes: 80
+    timeout-minutes: 9999999999999999999999999999999999999999999999999999999
 
     steps:
       - name: Checkout repository
