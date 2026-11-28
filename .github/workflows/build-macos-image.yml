@@ -37,11 +37,11 @@ jobs:
   build-macos-image:
     if: ${{ inputs.macos_version != '' && inputs.image_format != '' }}
     runs-on: macos-26
-    timeout-minutes: 9999999999999999999999999999999999999999999999999999999
+    timeout-minutes: 80
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v6
 
       - name: System Information
         run: |
@@ -67,10 +67,9 @@ jobs:
       - name: Compress with zstd
         run: |
           command -v zstd >/dev/null 2>&1 || brew install zstd
-          command -v pv >/dev/null 2>&1 || brew install pv
           cd "$(dirname "$(ls *.iso *.dmg.img 2>/dev/null | head -1)")"
           IMG=$(basename $(ls *.iso *.dmg.img 2>/dev/null | head -1))
-          pv -f -s "$(stat -f %z "$IMG")" "$IMG" | zstd -22 --ultra -T0 --long=31 -o "$IMG.zst"
+          zstd -22 --ultra -T0 --long=31 "$IMG" -o "$IMG.zst"
           echo "zst_name=$IMG.zst" >> $GITHUB_OUTPUT
         id: compress
 
@@ -78,7 +77,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           path: ${{ steps.compress.outputs.zst_name }}
-          compression-level: 9
+          compression-level: 0
           retention-days: 15
           archive: false
 
