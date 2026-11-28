@@ -41,7 +41,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: System Information
         run: |
@@ -78,7 +78,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           path: ${{ steps.compress.outputs.zst_name }}
-          compression-level: 0
+          compression-level: 9
           retention-days: 15
           archive: false
 
